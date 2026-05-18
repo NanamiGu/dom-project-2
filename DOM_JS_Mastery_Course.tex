@@ -1,0 +1,720 @@
+\documentclass[12pt]{article}
+\usepackage[utf-8]{inputenc}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\geometry{margin=1in}
+
+% Code styling
+\lstset{
+    language=JavaScript,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{lightgray}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{DOM JS Mastery}
+\lhead{Complete Learning Guide}
+\cfoot{\thepage}
+
+\title{\textbf{🎯 Complete DOM JS Mastery Series}}
+\author{JavaScript Learning Guide}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ================================
+% PHASE 1
+% ================================
+\section{Phase 1: Core Fundamentals (1-2 weeks)}
+
+\subsection{Exercise 1.1: Element Selection \& Modification}
+
+\textbf{Goal:} Learn to find and change HTML elements
+
+\begin{lstlisting}
+// index.html
+<div id="box"></div>
+<p class="text">Hello</p>
+<button class="btn">Click me</button>
+
+// script.js
+// 1. Select elements
+const box = document.getElementById("box");
+const text = document.querySelector(".text");
+const btn = document.querySelector(".btn");
+
+// 2. Modify text
+text.textContent = "World";
+
+// 3. Modify attributes
+box.id = "newBox";
+
+// 4. Modify styles
+box.style.backgroundColor = "blue";
+box.style.width = "100px";
+box.style.height = "100px";
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Change text of 3 different elements
+    \item[$\square$] Change background color
+    \item[$\square$] Change font size
+    \item[$\square$] Hide/show elements with \texttt{display: none}
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 1.2: classList Methods}
+
+\textbf{Goal:} Add/remove/toggle CSS classes
+
+\begin{lstlisting}
+// style.css
+.active { color: red; font-weight: bold; }
+.hidden { display: none; }
+.highlight { background-color: yellow; }
+
+// script.js
+const element = document.querySelector(".box");
+
+element.classList.add("active");           // Add class
+element.classList.remove("hidden");        // Remove class
+element.classList.toggle("highlight");    // Toggle on/off
+element.classList.contains("active");      // Check if has class
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Create 3 CSS classes
+    \item[$\square$] Add/remove classes on click
+    \item[$\square$] Toggle visibility with classList
+    \item[$\square$] Check if element has a class
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 1.3: Basic Events}
+
+\textbf{Goal:} Respond to user clicks
+
+\begin{lstlisting}
+const button = document.querySelector("button");
+
+button.addEventListener("click", () => {
+  console.log("Button clicked!");
+  alert("Hello!");
+});
+
+// Multiple events
+button.addEventListener("click", () => {
+  button.style.backgroundColor = "green";
+});
+
+button.addEventListener("mouseover", () => {
+  button.textContent = "Hovering...";
+});
+
+button.addEventListener("mouseout", () => {
+  button.textContent = "Click me";
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Click button $\rightarrow$ change text
+    \item[$\square$] Click button $\rightarrow$ change color
+    \item[$\square$] Hover $\rightarrow$ show message
+    \item[$\square$] Hover out $\rightarrow$ hide message
+\end{itemize}
+
+\newpage
+
+% ================================
+% PHASE 2
+% ================================
+\section{Phase 2: Create \& Delete Elements (1-2 weeks)}
+
+\subsection{Exercise 2.1: Create \& Append Elements}
+
+\textbf{Goal:} Add new HTML elements dynamically
+
+\begin{lstlisting}
+// HTML
+<button id="addBtn">Add Item</button>
+<ul id="list"></ul>
+
+// JavaScript
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("list");
+
+addBtn.addEventListener("click", () => {
+  // Create new element
+  const li = document.createElement("li");
+  
+  // Set content
+  li.textContent = "New Item";
+  
+  // Add to page
+  list.appendChild(li);
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Add 5 items to a list
+    \item[$\square$] Each item has different text
+    \item[$\square$] Items appear in order
+    \item[$\square$] Counter shows how many items
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 2.2: Remove Elements}
+
+\textbf{Goal:} Delete elements from the page
+
+\begin{lstlisting}
+// HTML
+<ul id="list">
+  <li>Item 1 <button class="delete">Delete</button></li>
+  <li>Item 2 <button class="delete">Delete</button></li>
+</ul>
+
+// JavaScript
+const deleteButtons = document.querySelectorAll(".delete");
+
+deleteButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const li = btn.parentElement;
+    li.remove();
+  });
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Delete item by clicking button
+    \item[$\square$] Remove element from DOM
+    \item[$\square$] Update counter after delete
+    \item[$\square$] Handle empty list
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 2.3: Create Complex Elements}
+
+\textbf{Goal:} Create elements with multiple properties
+
+\begin{lstlisting}
+function createCard(title, description) {
+  const card = document.createElement("div");
+  card.className = "card";
+  
+  const titleEl = document.createElement("h2");
+  titleEl.textContent = title;
+  
+  const descEl = document.createElement("p");
+  descEl.textContent = description;
+  
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.addEventListener("click", () => card.remove());
+  
+  card.appendChild(titleEl);
+  card.appendChild(descEl);
+  card.appendChild(deleteBtn);
+  
+  return card;
+}
+
+// Use it
+const container = document.getElementById("container");
+container.appendChild(createCard("Card 1", "Description"));
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Create card with title + description
+    \item[$\square$] Add delete button to each card
+    \item[$\square$] Style with CSS
+    \item[$\square$] Create multiple cards
+\end{itemize}
+
+\newpage
+
+% ================================
+% PHASE 3
+% ================================
+\section{Phase 3: Input Handling (1-2 weeks)}
+
+\subsection{Exercise 3.1: Get Input Values}
+
+\textbf{Goal:} Read what user types
+
+\begin{lstlisting}
+// HTML
+<input type="text" id="input" placeholder="Type something">
+<button id="btn">Submit</button>
+<p id="output"></p>
+
+// JavaScript
+const input = document.getElementById("input");
+const btn = document.getElementById("btn");
+const output = document.getElementById("output");
+
+btn.addEventListener("click", () => {
+  const value = input.value;  // Get input text
+  output.textContent = value;
+  input.value = "";           // Clear input
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Get input value
+    \item[$\square$] Display it
+    \item[$\square$] Clear input after submit
+    \item[$\square$] Show character count
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 3.2: Real-time Input Handling}
+
+\textbf{Goal:} Respond as user types
+
+\begin{lstlisting}
+const input = document.getElementById("searchInput");
+const results = document.getElementById("results");
+
+input.addEventListener("input", (event) => {
+  const searchTerm = event.target.value;
+  
+  if (searchTerm === "") {
+    results.textContent = "";
+    return;
+  }
+  
+  results.textContent = `You searched for: ${searchTerm}`;
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Filter list as user types
+    \item[$\square$] Show "no results" message
+    \item[$\square$] Highlight matching items
+    \item[$\square$] Case-insensitive search
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 3.3: Form Validation}
+
+\textbf{Goal:} Check if input is valid
+
+\begin{lstlisting}
+// HTML
+<input type="email" id="email" placeholder="Enter email">
+<p id="error"></p>
+<button id="submit">Submit</button>
+
+// JavaScript
+const email = document.getElementById("email");
+const error = document.getElementById("error");
+const submit = document.getElementById("submit");
+
+submit.addEventListener("click", () => {
+  if (email.value === "") {
+    error.textContent = "Email is required!";
+    error.style.color = "red";
+    return;
+  }
+  
+  if (!email.value.includes("@")) {
+    error.textContent = "Invalid email!";
+    error.style.color = "red";
+    return;
+  }
+  
+  error.textContent = "Valid!";
+  error.style.color = "green";
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Validate email format
+    \item[$\square$] Check password strength
+    \item[$\square$] Show/hide validation messages
+    \item[$\square$] Disable submit until valid
+\end{itemize}
+
+\newpage
+
+% ================================
+% PHASE 4
+% ================================
+\section{Phase 4: Event Delegation (1-2 weeks)}
+
+\subsection{Exercise 4.1: Basic Event Delegation}
+
+\textbf{Goal:} Handle events on multiple similar elements
+
+\begin{lstlisting}
+// HTML
+<ul id="list">
+  <li><button class="delete">Delete</button> Item 1</li>
+  <li><button class="delete">Delete</button> Item 2</li>
+  <li><button class="delete">Delete</button> Item 3</li>
+</ul>
+
+// OLD WAY (BAD - doesn't work for new items):
+document.querySelectorAll(".delete").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.parentElement.remove();
+  });
+});
+
+// NEW WAY (GOOD - event delegation):
+const list = document.getElementById("list");
+list.addEventListener("click", (event) => {
+  if (event.target.classList.contains("delete")) {
+    event.target.parentElement.remove();
+  }
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Add items dynamically
+    \item[$\square$] Delete button works on new items
+    \item[$\square$] Use \texttt{event.target}
+    \item[$\square$] Check \texttt{classList}
+\end{itemize}
+
+\newpage
+
+\subsection{Exercise 4.2: Event Delegation with Multiple Actions}
+
+\textbf{Goal:} Handle different buttons (like your shopping cart!)
+
+\begin{lstlisting}
+// HTML
+<div class="container">
+  <div class="item">
+    <span class="name">Item 1</span>
+    <button class="add">+</button>
+    <button class="remove">-</button>
+    <button class="delete">Delete</button>
+    <button class="like">Like</button>
+  </div>
+</div>
+
+// JavaScript
+const container = document.querySelector(".container");
+
+container.addEventListener("click", (event) => {
+  const target = event.target;
+  const item = target.closest(".item");
+  
+  if (target.classList.contains("add")) {
+    console.log("Add clicked");
+  }
+  
+  if (target.classList.contains("remove")) {
+    console.log("Remove clicked");
+  }
+  
+  if (target.classList.contains("delete")) {
+    console.log("Delete clicked");
+    item.remove();
+  }
+  
+  if (target.classList.contains("like")) {
+    target.classList.toggle("liked");
+  }
+});
+\end{lstlisting}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item[$\square$] Click + button $\rightarrow$ increase counter
+    \item[$\square$] Click - button $\rightarrow$ decrease counter
+    \item[$\square$] Click delete $\rightarrow$ remove item
+    \item[$\square$] Click like $\rightarrow$ toggle heart color
+    \item[$\square$] Add new items $\rightarrow$ all buttons still work
+\end{itemize}
+
+\newpage
+
+% ================================
+% PHASE 5
+% ================================
+\section{Phase 5: Mini Projects (2-3 weeks)}
+
+\subsection{Project 5.1: To-Do List}
+
+\textbf{Skills:} createElement, appendChild, remove, input, event delegation
+
+\begin{lstlisting}
+// HTML
+<input type="text" id="todoInput" placeholder="Add a task">
+<button id="addBtn">Add</button>
+<ul id="todoList"></ul>
+
+// JavaScript
+const input = document.getElementById("todoInput");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("todoList");
+
+function addTodo() {
+  const text = input.value;
+  if (text === "") return;
+  
+  const li = document.createElement("li");
+  li.innerHTML = `
+    <span>${text}</span>
+    <button class="delete">Delete</button>
+    <button class="complete">Complete</button>
+  `;
+  
+  list.appendChild(li);
+  input.value = "";
+}
+
+addBtn.addEventListener("click", addTodo);
+
+list.addEventListener("click", (event) => {
+  if (event.target.classList.contains("delete")) {
+    event.target.parentElement.remove();
+  }
+  if (event.target.classList.contains("complete")) {
+    event.target.parentElement.classList.toggle("completed");
+  }
+});
+\end{lstlisting}
+
+\textbf{Enhancements:}
+\begin{itemize}
+    \item[$\square$] Strike-through completed items
+    \item[$\square$] Local storage (save list)
+    \item[$\square$] Edit tasks
+    \item[$\square$] Filter: All/Active/Completed
+\end{itemize}
+
+\newpage
+
+\subsection{Project 5.2: Shopping Cart}
+
+\textbf{Skills:} All previous + calculations
+
+\textbf{Your Project:} dom-project-2
+
+\begin{lstlisting}
+const parsePrice = (priceText) => {
+  const value = Number.parseFloat(
+    priceText.replace(/[^\d.]/g, "")
+  );
+  return Number.isNaN(value) ? 0 : value;
+};
+
+const updateTotal = () => {
+  let total = 0;
+  const cards = document.querySelectorAll(".card");
+  
+  cards.forEach((card) => {
+    const priceText = card.querySelector(".unit-price")
+      ?.textContent ?? "0";
+    const quantityText = card.querySelector(".quantity")
+      ?.textContent ?? "0";
+    const unitPrice = parsePrice(priceText);
+    const quantity = Number.parseInt(quantityText, 10) || 0;
+    total += unitPrice * quantity;
+  });
+  
+  totalElement.textContent = `${total} $`;
+};
+\end{lstlisting}
+
+\textbf{Enhancements:}
+\begin{itemize}
+    \item[$\square$] Add products dynamically
+    \item[$\square$] Apply coupon codes
+    \item[$\square$] Tax calculation
+    \item[$\square$] Save to localStorage
+\end{itemize}
+
+\newpage
+
+\subsection{Project 5.3: Color Picker}
+
+\textbf{Skills:} Input, events, style manipulation
+
+\begin{lstlisting}
+// HTML
+<input type="color" id="colorPicker">
+<div id="box"></div>
+<p id="colorCode"></p>
+
+// JavaScript
+const picker = document.getElementById("colorPicker");
+const box = document.getElementById("box");
+const code = document.getElementById("colorCode");
+
+picker.addEventListener("input", (event) => {
+  const color = event.target.value;
+  box.style.backgroundColor = color;
+  code.textContent = color;
+});
+\end{lstlisting}
+
+\newpage
+
+\subsection{Project 5.4: Notes App}
+
+\textbf{Skills:} localStorage, CRUD operations
+
+\begin{lstlisting}
+// Save note
+function saveNote(title, content) {
+  const notes = JSON.parse(
+    localStorage.getItem("notes")
+  ) || [];
+  notes.push({ id: Date.now(), title, content });
+  localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+// Load notes
+function loadNotes() {
+  const notes = JSON.parse(
+    localStorage.getItem("notes")
+  ) || [];
+  notes.forEach(note => {
+    displayNote(note);
+  });
+}
+
+// Display note
+function displayNote(note) {
+  const noteEl = document.createElement("div");
+  noteEl.className = "note";
+  noteEl.innerHTML = `
+    <h3>${note.title}</h3>
+    <p>${note.content}</p>
+    <button onclick="deleteNote(${note.id})">Delete</button>
+  `;
+  document.getElementById("notesContainer")
+    .appendChild(noteEl);
+}
+\end{lstlisting}
+
+\newpage
+
+\subsection{Project 5.5: Search \& Filter}
+
+\textbf{Skills:} Input handling, DOM traversal, filtering
+
+\begin{lstlisting}
+const searchInput = document.getElementById("search");
+const items = document.querySelectorAll(".item");
+
+searchInput.addEventListener("input", (event) => {
+  const searchTerm = event.target.value.toLowerCase();
+  
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(searchTerm)) {
+      item.style.display = "block";
+    } else {
+      item.style.display = "none";
+    }
+  });
+});
+\end{lstlisting}
+
+\newpage
+
+% ================================
+% SCHEDULE & TIPS
+% ================================
+\section{Study Schedule}
+
+\begin{center}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Week} & \textbf{Focus} & \textbf{Time} \\
+\hline
+1 & Phase 1 (Basics) & 5-7 hours \\
+\hline
+2 & Phase 2 (Create/Delete) & 5-7 hours \\
+\hline
+3 & Phase 3 (Input) & 5-7 hours \\
+\hline
+4 & Phase 4 (Delegation) & 5-7 hours \\
+\hline
+5-7 & Phase 5 (Mini Projects) & 2 hours/day \\
+\hline
+8+ & Phase 6 (Advanced) & 2-3 hours/day \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Practice Tips}
+
+\begin{enumerate}
+    \item \textbf{Type everything} - don't copy/paste!
+    \item \textbf{Break it down} - understand each line
+    \item \textbf{Experiment} - change values, see what breaks
+    \item \textbf{Use console.log()} - debug your code
+    \item \textbf{Read errors} - they tell you what's wrong
+    \item \textbf{Build projects} - apply what you learn
+    \item \textbf{Review code} - look at others' solutions
+\end{enumerate}
+
+\section{Key Concepts Summary}
+
+\begin{itemize}
+    \item \textbf{querySelector:} Find elements by CSS selector
+    \item \textbf{addEventListener:} Listen for user events
+    \item \textbf{classList:} Manage CSS classes
+    \item \textbf{createElement:} Create new HTML elements
+    \item \textbf{appendChild:} Add elements to page
+    \item \textbf{remove:} Delete elements from page
+    \item \textbf{textContent:} Get/set text
+    \item \textbf{innerHTML:} Get/set HTML
+    \item \textbf{Event Delegation:} Handle events on parent element
+    \item \textbf{closest:} Find nearest parent element
+\end{itemize}
+
+\newpage
+
+\section{Next Steps}
+
+\begin{enumerate}
+    \item Start with \textbf{Exercise 1.1} today
+    \item Spend 1 week per phase
+    \item Build mini projects to solidify skills
+    \item Then move to React/Vue with confidence!
+\end{enumerate}
+
+\textbf{Good luck with your DOM JS journey!} 🚀
+
+\end{document}
